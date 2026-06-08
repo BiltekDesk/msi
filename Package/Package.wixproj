@@ -1,0 +1,26 @@
+﻿<Project Sdk="WixToolset.Sdk/4.0.5">
+  <PropertyGroup>
+    <IncludeSearchPaths>
+    </IncludeSearchPaths>
+    <Configurations>Release</Configurations>
+    <Platforms>x64</Platforms>
+  </PropertyGroup>
+  <ItemGroup>
+    <Content Include="Includes.wxi" />
+    <Content Include="Resources\icon.ico" />
+    <WixLocalization Include="Package\language\Package.en-us.wxl" />
+    <WixLocalization Include="Package\language\WixExt_en-us.wxl" />
+    <WixLocalization Include="Package\language\Package.tr-tr.wxl" Culture="tr-tr" />
+    <WixLocalization Include="Package\language\WixExt_tr-tr.wxl" Culture="tr-tr" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="WixToolset.Firewall.wixext" Version="4.0.5" />
+    <PackageReference Include="WixToolset.Heat" Version="4.0.5" />
+    <PackageReference Include="WixToolset.Netfx.wixext" Version="4.0.5" />
+    <PackageReference Include="WixToolset.UI.wixext" Version="4.0.5" />
+    <PackageReference Include="WixToolset.Util.wixext" Version="4.0.5" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\CustomActions\CustomActions.vcxproj" />
+  </ItemGroup>
+</Project>

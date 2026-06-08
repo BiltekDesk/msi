@@ -1,0 +1,56 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+	xmlns:util="http://wixtoolset.org/schemas/v4/wxs/util">
+	<?include ../Includes.wxi?>
+
+	<Fragment>
+		<!-- Regs for shortcuts are defined in "Fragments/ShortcutProperties.wxs" -->
+		<!-- Component that persists the property values to the registry so they are available during an upgrade/modify -->
+		<DirectoryRef Id="INSTALLFOLDER_INNER">
+			<Component Id="Product.Registry.InstallFolder" Guid="CD1E38AF-745D-4206-ABB7-7D33BD69077C">
+				<RegistryKey Root="HKCR" Key="$(var.RegKeyRoot)">
+					<RegistryValue Type="string" Name="INSTALLFOLDER" Value="[INSTALLFOLDER_INNER]" />
+				</RegistryKey>
+			</Component>
+
+			<Component Id="Product.Registry.DefaultIcon" Guid="51B5333E-FB72-4CBF-B3E9-0FE27AAB5E25">
+				<RegistryKey Root="HKCR" Key="$(var.RegKeyRoot)\DefaultIcon">
+					<RegistryValue Type="string" Value='"[INSTALLFOLDER_INNER]$(var.Product).exe",0' />
+				</RegistryKey>
+			</Component>
+
+			<Component Id="Product.Registry.CommandPlay" Guid="AA6F3F1E-98AC-4B6D-BF7D-BB9522D547C6">
+				<RegistryKey Root="HKCR" Key="$(var.RegKeyRoot)\shell" />
+				<RegistryKey Root="HKCR" Key="$(var.RegKeyRoot)\shell\open" />
+				<RegistryKey Root="HKCR" Key="$(var.RegKeyRoot)\shell\open\command">
+					<RegistryValue Type="string" Value='"[INSTALLFOLDER_INNER]$(var.Product).exe" --play "%1"' />
+				</RegistryKey>
+			</Component>
+
+			<Component Id="Product.Registry.URLProtocol" Guid="EC7B9FC7-B0EB-499F-B247-A2B29EE5977A">
+				<RegistryKey Root="HKCR" Key="$(var.ProductLower)">
+					<RegistryValue Type="string" Name="URL Protocol" Value="" />
+				</RegistryKey>
+			</Component>
+
+			<Component Id="Product.Registry.Command" Guid="7F0E25A3-CF15-495F-A3D2-74BC5CFB7402">
+				<RegistryKey Root="HKCR" Key="$(var.ProductLower)\shell" />
+				<RegistryKey Root="HKCR" Key="$(var.ProductLower)\shell\open" />
+				<RegistryKey Root="HKCR" Key="$(var.ProductLower)\shell\open\command">
+					<RegistryValue Type="string" Value='"[INSTALLFOLDER_INNER]$(var.Product).exe" "%1"' />
+				</RegistryKey>
+			</Component>
+
+			<!--For compatibility with registry values from previous versions-->
+			<Component Id="Product.Registry.UninstallApp" Guid="34F658E4-C6D9-4199-9A3B-EA239F783685">
+				<RegistryKey Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Uninstall\$(var.Product)" >
+					<RegistryValue Type="string" Name="BuildDate" Value="$(var.BuildDate)" />
+					<RegistryValue Type="string" Name="share_rdp" Value="" />
+
+					<!--$ArpStart$-->
+					<!--$ArpEnd$-->
+				</RegistryKey>
+			</Component>
+		</DirectoryRef>
+
+	</Fragment>
+</Wix>

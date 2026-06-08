@@ -1,0 +1,59 @@
+﻿<!--
+This file contains the declaration of all the localizable strings.
+-->
+<WixLocalization Culture="tr-tr" Codepage="1254"
+	xmlns="http://wixtoolset.org/schemas/v4/wxl">
+
+	<String Id="SummaryCodepage" Value="1254" />
+	<String Id="ProductLanguage" Value="1055" />
+
+	<!-- License File -->
+	<String Id="LicenseRtf" Value="License.tr-tr.rtf" />
+
+	<!-- General strings -->
+	<String Id="DowngradeError" Value="[ProductName] ürününün daha yeni bir sürümü zaten yüklü." />
+
+	<String Id="AR_Comment" Value="BiltekDesk" />
+
+	<String Id="F_App" Value="BiltekDesk" />
+	<String Id="F_App_Desc" Value="BiltekDesk - Ana program kurulumu." />
+
+	<String Id="SC_Uninstall" Value="BiltekDesk'i Kaldır" />
+	<String Id="SC_Uninstall_Desc" Value="BiltekDesk'i veya bir kısmını bilgisayardan kaldırır." />
+
+	<!-- Client related strings -->
+	<String Id="F_Client" Value="İstemci" />
+	<String Id="F_Client_Desc" Value="Kullanıcı arayüzü. Medya dosyalarını oynatır." />
+	<String Id="F_Client_Plugins" Value="Eklentiler" />
+	<String Id="F_Client_Plugins_Desc" Value="İstemci için eklentiler." />
+	<String Id="F_LAVFilters" Value="LAV Filtreler" />
+	<String Id="F_LAVFilters_Desc" Value="En iyi ses ve video oynatma deneyimi için önerilen directshow filtreleri." />
+
+	<String Id="SC_Client" Value="BiltekDesk" />
+	<String Id="SC_Client_Desc" Value="BiltekDesk'i başlat." />
+
+	<String Id="SC_Client_Tray" Value="BiltekDesk Tepsi" />
+	<String Id="SC_Client_Tray_Desc" Value="BiltekDesk tepsi uygulamasını başlat." />
+
+	<!-- Server related strings -->
+	<String Id="F_Server" Value="Sunucu" />
+	<String Id="F_Server_Desc" Value="BiltekDesk'in sunucu bileşeni. MediaLibrary ve diğer servisleri sağlar." />
+	<String Id="F_Server_Plugins" Value="Eklentiler" />
+	<String Id="F_Server_Plugins_Desc" Value="Sunucu için eklentiler." />
+
+	<String Id="Service_DisplayName" Value="BiltekDesk Servisi" />
+	<String Id="Service_Description" Value="Bu servis BiltekDesk Sunucusunu çalıştırır." />
+
+	<!-- Launch Conditions -->
+	<String Id="LC_OS" Value="[ProductName] için minimum Windows 7 / 2008 R2 işletim sistemi gereklidir." />
+	<String Id="LC_ADMIN" Value="[ProductName] uygulamasını yüklemek için yönetici olmanız gerekmektedir." />
+
+	<!-- User Interfaces -->
+	<String Id="AnotherAppDialogTitle" Value="Kurulum iptal ediliyor."/>
+	<String Id="AnotherAppDialogDescription" Value="Uygulama başkabir kurulum yöntemiyle yüklenmiştir, lütfen önce kaldırın."/>
+
+	<String Id="MyInstallDirDlgDesktopShortcuts" Value="Masaüstü simgesi oluştur" />
+	<String Id="MyInstallDirDlgStartMenuShortcuts" Value="Başlat menüsü kısayolları oluştur" />
+	<String Id="MyInstallDirDlgPrinter" Value="BiltekDesk Yazıcısını Yükle" />
+
+</WixLocalization>
